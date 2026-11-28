@@ -117,6 +117,11 @@ const SECTIONS: Section[] = [
         where: "Screen & touch ▸ Tap feedback (buzz)",
       },
       {
+        title: "A click they can hear",
+        body: "Each press that counts makes a short click, at full volume unless you turn it down, as low as silent. Hear it on the tap test as you try. Keypad keys pressed during a call send the phone’s own tone instead.",
+        where: "Screen & touch ▸ Tap test ▸ Tap sound volume",
+      },
+      {
         title: "Text size and weight, within safe limits",
         body: "Make the text larger or smaller, and bold or not. The phone keeps it within the range where every name still fits and every button stays big enough to press. It ignores the phone’s own text size and bold settings, so changing those can’t rearrange their screen.",
         where: "Screen & touch ▸ Text size",
@@ -192,6 +197,11 @@ const SECTIONS: Section[] = [
         title: "Voicemail they can use",
         body: "A Voicemail button that reads “New Voicemail” when a message is waiting, if the network says so. It opens a keypad for the voicemail’s spoken menu or PIN, with a big End call. You can set the voicemail number if the SIM doesn’t supply one.",
         where: "Calls & voicemail ▸ Voicemail number",
+      },
+      {
+        title: "A keypad for numbers that answer with a menu",
+        body: "Some numbers answer with “press 1 for appointments”. Turn on Keep the keypad during the call and every call dialled from the Keypad button, family included, stays on the keypad, with a big End call. It is off unless you turn it on. During those calls they won’t see who they are calling or the loudspeaker button, though the call still starts on the loudspeaker. If they couldn’t work a menu, make the call from the Keypad yourself, answer the menu, and stay with them for the call. A call from a named button never shows the keys, and an emergency call always uses the usual call screen.",
+        where: "Calls & voicemail ▸ Keep the keypad during the call",
       },
       {
         title: "Recent calls, for you",
