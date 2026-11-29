@@ -158,9 +158,10 @@ export default function PrivacyPage() {
             when the helper sets a settings PIN they may choose to text that
             PIN, once, to contacts they tick at that moment, for safekeeping;
             the app never sends it by itself and keeps only the date it was
-            sent. Like any text, these travel through the mobile network and
-            show the phone&apos;s number to the person who receives them.
-            Nothing about them is sent to us.
+            sent. These texts include the name you entered for the person
+            using the phone. Like any text, they travel through the mobile
+            network and show the phone&apos;s number to the person who receives
+            them. Nothing about them is sent to us.
           </li>
           <li>
             <strong>Emergency calls.</strong> The SOS button calls the emergency
