@@ -142,7 +142,7 @@ const SECTIONS: Section[] = [
         points: [
           "Stay on while charging (recommended): off the charger, the screen rests black to save battery, showing only “Wanda’s Phone” and “Touch to wake”. A touch anywhere brings the home screen straight back.",
           "Always stay on: the same rest, but only below 20% battery when unplugged, so there is always enough left for calls.",
-          "Use the phone’s normal timeout: the screen switches off the way it would on any other phone.",
+          "Use the phone’s normal timeout: the screen switches off the way it would on any other phone. A touch doesn’t wake it then; only the side button does, or a double tap on phones that have tap-to-wake.",
         ],
         where: "Screen & touch ▸ Screen power",
       },
