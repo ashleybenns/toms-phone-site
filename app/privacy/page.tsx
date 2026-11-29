@@ -19,7 +19,7 @@ export const metadata: Metadata = {
  * change. Do not edit this page to describe a behaviour the app does not have.
  */
 
-const EFFECTIVE_DATE = "15 November 2026";
+const EFFECTIVE_DATE = "29 November 2026";
 
 const PERMISSIONS = [
   ["Phone / place calls", "To make a call when a button is pressed."],
@@ -154,7 +154,13 @@ export default function PrivacyPage() {
             contacts the helper has <strong>individually opted in</strong> — when
             the battery is low, when the phone is back on charge, or when the SOS
             button is used. It sends only to those contacts, only those messages,
-            and it <strong>cannot read any text messages</strong>.
+            and it <strong>cannot read any text messages</strong>. Separately,
+            when the helper sets a settings PIN they may choose to text that
+            PIN, once, to contacts they tick at that moment, for safekeeping;
+            the app never sends it by itself and keeps only the date it was
+            sent. Like any text, these travel through the mobile network and
+            show the phone&apos;s number to the person who receives them.
+            Nothing about them is sent to us.
           </li>
           <li>
             <strong>Emergency calls.</strong> The SOS button calls the emergency
