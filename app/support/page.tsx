@@ -229,6 +229,16 @@ export default function SupportPage() {
               Set the brightness and screen timeout to suit the room the phone
               will actually live in.
             </li>
+            <li>
+              Empty the recent apps screen when you have finished setting up.
+              With gesture navigation on (Device setup explains it), a half
+              swipe up can land the person there. Swipe up from the bottom edge
+              and hold, then tap Clear all (Close all on a Samsung). On a
+              Samsung, also tap the three dots, then Settings, and turn off
+              Show recommended apps, which removes the row of app icons along
+              the bottom. With nothing else on that screen, a touch goes
+              straight back to Tom&apos;s Phone.
+            </li>
           </ul>
 
           <h3 className="mt-6 mb-2 font-bold">Keeping it charged</h3>
