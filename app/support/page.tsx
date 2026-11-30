@@ -34,6 +34,10 @@ const FAQS = [
     a: "You can be texted when the battery is low (once more if it stays unplugged), when it is back on charge — the most common reason a phone quietly stops working — and when SOS is pressed or cancelled. Missed calls are not texted to you. What happens instead is at their end: if you have a button on their home screen and have turned the reminder on, their phone keeps reminding them about your missed call until a call between you connects (reaching voicemail counts; the phone cannot tell the difference).",
   },
   {
+    q: "Can I see where their phone is?",
+    a: "Not through Tom's Phone: it has no access to location and does no monitoring. It does not get in the way of Google's own location sharing, though: we tried it on a Samsung S22 running Tom's Phone and it worked. Set it up in Google Maps on their phone, most easily before you make Tom's Phone the Home app. The phone needs a Google account signed in and Location on. Share its location with your own Google account, set to stay on until you turn it off. Their phone needs an internet connection to send its position. Away from home that means mobile data on the SIM; without it you see only the last place it had a connection. This is Google's feature, not ours, so we make no promises about how accurate it is, or what it uses in data and battery. Tell the person carrying the phone that you can see where it is.",
+  },
+  {
     q: "I have forgotten the helper PIN.",
     a: "The PIN prompt has a “Forgot PIN?” button, and it goes to the one way past a forgotten PIN: resetting the app, which clears everything and starts again at first-launch. That is why the backup exists — export your settings from Admin when you finish setting up, keep the file somewhere safe, and a forgotten PIN costs you five minutes instead of an evening. The backup does not carry the medical information, so keep that written down as well. The PIN never blocks the emergency medical information itself.",
   },
