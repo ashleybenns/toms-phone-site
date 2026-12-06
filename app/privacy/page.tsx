@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Privacy policy",
   description:
     "What Tom's Phone keeps on the phone, what it never collects, why each permission exists, and how to erase everything. No advertising, no analytics, no account.",
+  alternates: { canonical: "/privacy" },
 };
 
 /**

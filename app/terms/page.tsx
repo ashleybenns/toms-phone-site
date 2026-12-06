@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Terms",
   description:
     "The terms on which AshBashApps Limited offers Tom's Phone: what the app is and is not, the free trial and the two prices, refunds through Google Play, and what the helper takes on.",
+  alternates: { canonical: "/terms" },
 };
 
 /**
