@@ -1,6 +1,17 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Card, Container, H2, Hero } from "./_components/Chrome";
+
+/**
+ * Each page names its own canonical address (resolved against metadataBase in layout.tsx), so the
+ * apex domain and toms-site-beta.vercel.app never count as separate copies of the site. Set per
+ * page, not in the layout: a canonical in the layout would be inherited by every page that forgot
+ * its own and point them all at the home page.
+ */
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 /**
  * The home page — a brochure.

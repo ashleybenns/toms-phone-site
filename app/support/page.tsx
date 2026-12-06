@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Help & support",
   description:
     "How to set up Tom's Phone, how to get back into the helper settings, what happens in an emergency, and answers to common questions.",
+  alternates: { canonical: "/support" },
 };
 
 /**

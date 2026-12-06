@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: "Everything it does",
   description:
     "Every feature of Tom's Phone, the big-button phone for Android: what it does for the person using the phone, what you can set up, and where to find it.",
+  alternates: { canonical: "/features" },
 };
 
 type Feature = {
