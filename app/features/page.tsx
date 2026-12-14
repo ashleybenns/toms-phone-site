@@ -8,7 +8,8 @@ import { Card, Container, H2, Hero } from "../_components/Chrome";
  * The home page carries the main things in USP order; this page carries all of them, grouped the
  * way the helper settings are, with each setting's own label (verbatim from TP_June26
  * app/src/main/res/values/strings.xml) and the page it is on. Every claim is pulled from AGENTS.md
- * (§5–§19) and checked against the app's code and strings on 2026-11-17: timings and ranges from
+ * (§5–§19) and checked against the app's code and strings on 2026-11-17 (the ringtone, short words,
+ * phone's voice and reminder sounds were added for 2.1.0, from strings.xml, on 2026-12-14): timings and ranges from
  * config/ConfigModels.kt (TapResponseConfig, NoTouchMargins), tap behaviour from ui/SeniorTapGesture.kt.
  * When a setting, label or range changes in the app, this page changes with it
  * (TP_June26 planning/PROPAGATION.md §1 and §3).
@@ -78,6 +79,7 @@ const SECTIONS: Section[] = [
         points: [
           "Turn it on for each person: People & buttons ▸ Contacts",
           "How often it repeats, every 1½, 5 or 10 minutes: Calls & voicemail ▸ Missed-call reminder",
+          "The bells before the words, Gentle, Firm or Insistent: Calls & voicemail ▸ Missed-call reminder sound",
         ],
       },
     ],
@@ -157,8 +159,18 @@ const SECTIONS: Section[] = [
     features: [
       {
         title: "The ring says their name",
-        body: "Its own ringtone, and a voice: “Wanda, that’s your phone ringing.” It can say who is calling too. You choose who it names out loud: no one, people with a home button (the default), or everyone in their contacts, because the whole room hears the ring. An unknown number is never read out. The screen shows who is calling, by name, or “Unknown”.",
+        body: "A ringtone you choose, and a voice: “Wanda, that’s your phone ringing.” It can say who is calling too. You choose who it names out loud: no one, people with a home button (the default), or everyone in their contacts, because the whole room hears the ring. An unknown number is never read out. The screen shows who is calling, by name, or “Unknown”.",
         where: "Calls & voicemail ▸ Who the phone names out loud",
+      },
+      {
+        title: "A choice of ringtone",
+        body: "Four to choose from: Two bells (the one it starts with), Rooster, Drum roll or Loud alarm. Choose one to hear it. Each one plays through, then the phone speaks, then it rings again, so with a longer ringtone the spoken words come round less often. How loud it rings is Ringing volume, whichever you choose.",
+        where: "Calls & voicemail ▸ Ringtone",
+      },
+      {
+        title: "A whole sentence, or just the names",
+        body: "Full is a sentence over the ring: “Wanda, Ashley is calling”. Short is just the names, “Wanda! Ashley!”, so the name comes round a little sooner; a caller the phone doesn’t name is “Wanda! Phone!”. The missed-call reminder shortens with it, to “Wanda! Call Ashley!”. Low-battery warnings don’t change. It starts on Full, and after a change the new words take a few seconds to be ready.",
+        where: "Calls & voicemail ▸ Words for the ring and the reminder",
       },
       {
         title: "Big buttons to answer and end",
@@ -166,7 +178,7 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Loud, and it stays loud",
-        body: "Calls start on the loudspeaker at the volume you set, and go back to it after every call. The volume keys can’t turn the phone down by accident. You set how loud the caller’s voice is and how loud it rings.",
+        body: "Calls start on the loudspeaker at the volume you set, and go back to it after every call. The volume buttons on the side can’t turn the phone down by accident. You set how loud the caller’s voice is and how loud it rings.",
         where: "Calls & voicemail ▸ Call volume (caller’s voice), Ringing volume",
       },
       {
@@ -181,8 +193,18 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Spoken prompts, at the speed they follow",
-        body: "The phone says “Calling Sarah” before it dials, and if nobody answered, it says so when they’re back on the home screen. The low battery warning and the missed-call reminder speak too. Choose Normal, Slower or Slowest. Hear it buttons let you listen to the real ring, reminder and battery warning before they do.",
+        body: "The phone says “Calling Sarah” before it dials, and if nobody answered, it says so when they’re back on the home screen. The low-battery warning and the missed-call reminder speak too. Choose Normal, Slower or Slowest. Hear it buttons let you listen to the real ring, reminder and battery warning before they do.",
         where: "Calls & voicemail ▸ Speaking speed",
+      },
+      {
+        title: "The phone’s voice, at its own volume",
+        body: "Set how loud the phone speaks on the home screen: “Calling Sarah”, how a call ended, “Phone is charging”. It can be turned down but never off, the volume buttons on the side don’t change it, and it is still heard when the phone is on silent. The voice over the ring and the reminders follow Ringing volume instead.",
+        where: "Calls & voicemail ▸ Speaking volume (phone’s voice)",
+      },
+      {
+        title: "A sound before the words, and a different one for the battery",
+        body: "Bells come before a missed-call reminder and beeps before a low-battery warning, so the person using the phone can tell the two apart before it speaks. Each is Gentle, Firm or Insistent, and starts on Firm. For the reminder: one soft ding-dong, a chime, or a brighter one that rings three times. For the battery: two soft beeps, three beeps, or three quick bursts of three. Choose Insistent if reminders are going unnoticed; to make either louder, use Ringing volume.",
+        where: "Calls & voicemail ▸ Missed-call reminder sound; Safety ▸ Low-battery warning sound",
       },
       {
         title: "Vibrate when ringing",
