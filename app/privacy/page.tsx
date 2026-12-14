@@ -20,7 +20,7 @@ export const metadata: Metadata = {
  * change. Do not edit this page to describe a behaviour the app does not have.
  */
 
-const EFFECTIVE_DATE = "29 November 2026";
+const EFFECTIVE_DATE = "14 December 2026";
 
 const PERMISSIONS = [
   ["Phone / place calls", "To make a call when a button is pressed."],
@@ -34,7 +34,7 @@ const PERMISSIONS = [
   ],
   [
     "Send SMS",
-    "Battery and SOS alerts, to contacts the helper opted in individually.",
+    "Battery and SOS alerts, to contacts the helper opted in individually; the settings PIN, once, to contacts the helper ticks when setting it.",
   ],
   [
     "In-call & call screening",
@@ -48,6 +48,14 @@ const PERMISSIONS = [
   [
     "Foreground service",
     "To keep a missed-call reminder running until the call has been returned.",
+  ],
+  [
+    "Keep the phone awake (wake lock)",
+    "To keep a sleeping phone running for the few seconds a spoken reminder plays; and, if Android has “Alarms & reminders” turned off for the app, between reminders too, so they are still on time. The screen stays off.",
+  ],
+  [
+    "Alarms & reminders (exact alarm)",
+    "To wake a sleeping phone when the next missed-call or low-battery reminder is due, so it is not late. The screen stays off.",
   ],
   [
     "Internet & network state",
