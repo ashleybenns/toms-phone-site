@@ -20,7 +20,7 @@ export const metadata: Metadata = {
  * change. Do not edit this page to describe a behaviour the app does not have.
  */
 
-const EFFECTIVE_DATE = "29 November 2026";
+const EFFECTIVE_DATE = "15 December 2026";
 
 const PERMISSIONS = [
   ["Phone / place calls", "To make a call when a button is pressed."],
@@ -34,7 +34,7 @@ const PERMISSIONS = [
   ],
   [
     "Send SMS",
-    "Battery and SOS alerts, to contacts the helper opted in individually.",
+    "Battery, Do Not Disturb and SOS alerts, to contacts the helper opted in individually; the settings PIN, once, to contacts the helper ticks when setting it.",
   ],
   [
     "In-call & call screening",
@@ -48,6 +48,14 @@ const PERMISSIONS = [
   [
     "Foreground service",
     "To keep a missed-call reminder running until the call has been returned.",
+  ],
+  [
+    "Keep the phone awake (wake lock)",
+    "To keep a sleeping phone running for the few seconds a spoken reminder plays; and, if Android has “Alarms & reminders” turned off for the app, between reminders too, so they are still on time. The screen stays off.",
+  ],
+  [
+    "Alarms & reminders (exact alarm)",
+    "To wake a sleeping phone when the next missed-call or low-battery reminder is due, so it is not late. The screen stays off.",
   ],
   [
     "Internet & network state",
@@ -77,7 +85,7 @@ export default function PrivacyPage() {
             nothing is sold or shared. The only thing that reaches us is a crash
             report, only ever on a connection that does not charge for data,
             which you can turn off. The only thing that
-            reaches anyone else is a battery or SOS text, to contacts you choose.
+            reaches anyone else is a battery, Do Not Disturb or SOS text, to contacts you choose.
           </p>
         </div>
 
@@ -153,7 +161,7 @@ export default function PrivacyPage() {
           <li>
             <strong>Text messages.</strong> The app can send an automatic text to
             contacts the helper has <strong>individually opted in</strong> — when
-            the battery is low, when the phone is back on charge, or when the SOS
+            the battery is low, when the phone is back on charge, when Do Not Disturb has been left on (and when it is off again), or when the SOS
             button is used. It sends only to those contacts, only those messages,
             and it <strong>cannot read any text messages</strong>. Separately,
             when the helper sets a settings PIN they may choose to text that
