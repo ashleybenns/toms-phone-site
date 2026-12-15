@@ -27,12 +27,16 @@ const FAQS = [
     a: "By default it rings as normal and shows as “Unknown” rather than a number they cannot place. If nuisance calls are the problem, there is a setting that lets only saved contacts ring — everything else is silently blocked before it disturbs them. Add the doctor and the pharmacy as contacts first. An incoming emergency number is never blocked, and blocking pauses itself for 48 hours after an emergency call, so the ambulance service or the surgery can always ring back.",
   },
   {
+    q: "They will never listen to voicemail. Should I turn it off?",
+    a: "Usually, yes. A caller who leaves a message thinks it has been heard, and it never is. Voicemail is set by the phone company, not the phone, so ask them to turn it off; not every plan allows it, and Tom's Phone cannot do it for you. A caller then gets no answer, and can ring again or ring you, so make sure the surgery and anyone else who matters has your number. If you added a Voicemail button to the home screen, take it off too. The same advice is in the helper settings, under Calls & voicemail.",
+  },
+  {
     q: "Does the SOS button call 999 straight away?",
     a: "Only once you have made it live. It always asks for confirmation first so it cannot fire in a pocket. What it dials is the emergency services — the regional number, 999 or 112, or a number you enter only if the SIM supplies none. It is not a shortcut to a neighbour or the surgery: the person pressing it may be reporting someone else's emergency, or a fire. It can also text the people you pick to tell them it happened. Until you make it live it is in test mode and calls nobody, and you can test the real call with your own mobile as the number — both still send those texts, so warn whoever is on the list first.",
   },
   {
     q: "Will I know if something is wrong?",
-    a: "You can be texted when the battery is low (once more if it stays unplugged), when it is back on charge — the most common reason a phone quietly stops working — and when SOS is pressed or cancelled. Missed calls are not texted to you. What happens instead is at their end: if you have a button on their home screen and have turned the reminder on, their phone keeps reminding them about your missed call until a call between you connects (reaching voicemail counts; the phone cannot tell the difference).",
+    a: "You can be texted when the battery is low (once more if it stays unplugged), when it is back on charge — the most common reason a phone quietly stops working — and when SOS is pressed or cancelled. You are also texted if Do Not Disturb is left on for five minutes, because the phone may then not ring, and again when it is off; a nightly Do Not Disturb schedule means that text every night until you remove the schedule. Missed calls are not texted to you. What happens instead is at their end: if you have a button on their home screen and have turned the reminder on, their phone keeps reminding them about your missed call until a call between you connects (reaching voicemail counts; the phone cannot tell the difference).",
   },
   {
     q: "Can I see where their phone is?",
