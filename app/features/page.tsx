@@ -70,7 +70,7 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Missed calls, the simple way or the full way",
-        body: "A missed-call button shows who rang, by name, and one press calls them back. Or, for someone who can read a page, a list of every missed call. Choose one, not both; the settings warn you if you choose neither. A caller who isn’t in their contacts shows as “Unknown”, never as a number, and an unknown international number, or in the UK an unknown premium-rate number, is never offered for a call back, because some scam calls ring once hoping to be returned at a high charge.",
+        body: "A missed-call button shows who rang, by name, and one press calls them back. Or, for someone who can read a page, a list of every missed call. Choose one, not both; the settings warn you if you choose neither. A caller who isn’t in their contacts shows as “Unknown”, never as a number, and an unknown international or premium-rate number is never offered for a call back, because some scam calls ring once hoping to be returned at a high charge.",
         where: "People & buttons ▸ Home screen buttons",
       },
       {
@@ -135,6 +135,10 @@ const SECTIONS: Section[] = [
         where: "Screen & touch",
       },
       {
+        title: "Readable even if the brightness gets turned down",
+        body: "If the phone’s brightness is turned right down by accident, Tom’s Phone keeps its own screens bright enough to read in a lit room. In the dark it leaves the screen dim.",
+      },
+      {
         title: "The time, if it helps",
         body: "The time on the last of the lines at the top of the screen. Off unless you turn it on.",
         where: "Screen & touch ▸ Show the time",
@@ -193,7 +197,7 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Spoken prompts, at the speed they follow",
-        body: "The phone says “Calling Sarah” before it dials, and if nobody answered, it says so when they’re back on the home screen. The low-battery warning and the missed-call reminder speak too. Choose Normal, Slower or Slowest. Hear it buttons let you listen to the real ring, reminder and battery warning before they do.",
+        body: "The phone says “Calling Sarah” before it dials, and if nobody answered, it says so, and the call screen shows the same words for a few seconds. The low-battery warning and the missed-call reminder speak too. Choose Normal, Slower or Slowest. Hear it buttons let you listen to the real ring, reminder and battery warning before they do.",
         where: "Calls & voicemail ▸ Speaking speed",
       },
       {
@@ -261,7 +265,7 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Texts to you, only when something needs you",
-        body: "To the people you choose, one at a time: when the battery is low (and once more if it stays unplugged), when it is back on charge, when SOS is pressed, and when an SOS is cancelled before the call. At your request it can also send a test battery text, and your helper PIN once when you set it. That is the whole list, so a text from Tom’s Phone always means “look at this now”.",
+        body: "To the people you choose, one at a time: when the battery is low (and once more if it stays unplugged), when it is back on charge, when Do Not Disturb has been left on for five minutes (the phone may then not ring) and again when it is off, when SOS is pressed, and when an SOS is cancelled before the call. At your request it can also send a test battery text, and your helper PIN once when you set it. That is the whole list, so a text from Tom’s Phone always means “look at this now”.",
         where: "People & buttons ▸ Contacts; Safety ▸ Battery alerts",
       },
     ],
@@ -284,7 +288,7 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Advice on the phone’s own settings",
-        body: "Screen lock None, SIM PIN off, brightness, gesture navigation, the digital assistant, accessibility shortcuts, notifications and Do Not Disturb, and battery saving, each with the menu path on most phones and on a Samsung. A green tick shows where the app can see it’s already done. Tom’s Phone changes none of them.",
+        body: "Screen lock None, SIM PIN off, brightness, gesture navigation, the digital assistant, accessibility shortcuts, notifications and Do Not Disturb, battery saving, waking a screen that is off, and carrying the phone in a pocket or bag, each with the menu path on most phones and on a Samsung. A green tick shows where the app can see it’s already done. Tom’s Phone changes none of them.",
         where: "Device setup",
       },
       {
