@@ -75,7 +75,7 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Reminders to ring you back",
-        body: "If they miss a call from someone with a home button, the phone can say so out loud straight away (“Wanda, you missed a call from Ashley. Please call Ashley now.”) and keep saying it until a call between you connects. It is off until you turn it on for that person. Reaching voicemail counts as connecting, because the phone can’t tell the difference. The reminder is silent while there is no signal, and the top line says “No phone signal”.",
+        body: "If they miss a call from someone with a home button, the phone can say so out loud straight away (“Wanda, you missed a call from Ashley. Please call Ashley now.”) and keep saying it until a call between you connects. It is off until you turn it on for that person. Reaching voicemail counts as connecting, because the phone can’t tell the difference. The reminder is silent while there is no signal, and the top line says “No phone signal”. It is also silent if the phone isn’t set up to make calls, and the top line says so in red.",
         points: [
           "Turn it on for each person: People & buttons ▸ Contacts",
           "How often it repeats, every 1½, 5 or 10 minutes: Calls & voicemail ▸ Missed-call reminder",
@@ -201,6 +201,11 @@ const SECTIONS: Section[] = [
         where: "Calls & voicemail ▸ Speaking speed",
       },
       {
+        title: "A female or a male voice",
+        body: "Choose the voice for everything the phone says: “Calling Sarah”, the reminders, the battery warning and the voice over the ring. Both are British English, and a Hear it button plays your choice. On a phone that doesn’t have these two voices, the phone speaks in its own voice and the setting tells you so.",
+        where: "Calls & voicemail ▸ Female or male voice",
+      },
+      {
         title: "The phone’s voice, at its own volume",
         body: "Set how loud the phone speaks on the home screen: “Calling Sarah”, how a call ended, “Phone is charging”. It can be turned down but never off, the volume buttons on the side don’t change it, and it is still heard when the phone is on silent. The voice over the ring and the reminders follow Ringing volume instead.",
         where: "Calls & voicemail ▸ Speaking volume (phone’s voice)",
@@ -249,6 +254,11 @@ const SECTIONS: Section[] = [
         where: "Safety ▸ Emergency SOS, Taps to call for help",
       },
       {
+        title: "It says so if it can’t make calls",
+        body: "Calls depend on a permission you give during setup, and it can be turned off later in the phone’s own settings. If that happens, the top line of the home screen reads “Not set up to make calls” in red, a call button says “This phone is not set up to make calls.” in place of “Calling Sarah”, and SOS says the same at once and adds “Use another phone.” Anyone who gets SOS texts is then texted that the phone could not call for help. Your settings show it in red too.",
+        where: "Start here ▸ Calling",
+      },
+      {
         title: "A test call before it goes live",
         body: "Pick a contact or type a number. The next press of SOS runs the real confirmation and the real call to that number, marked as a test, with the texts marked TEST. Then make SOS live.",
         where: "Safety ▸ Make a test call",
@@ -265,7 +275,7 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Texts to you, only when something needs you",
-        body: "To the people you choose, one at a time: when the battery is low (and once more if it stays unplugged), when it is back on charge, when Do Not Disturb has been left on for five minutes (the phone may then not ring) and again when it is off, when SOS is pressed, and when an SOS is cancelled before the call. At your request it can also send a test battery text, and your helper PIN once when you set it. That is the whole list, so a text from Tom’s Phone always means “look at this now”.",
+        body: "To the people you choose, one at a time: when the battery is low (and once more if it stays unplugged), when it is back on charge, when Do Not Disturb has been left on for five minutes (the phone may then not ring) and again when it is off, when SOS is pressed, and when an SOS ends without a call (cancelled, or the phone isn’t set up to make calls). At your request it can also send a test battery text, and your helper PIN once when you set it. That is the whole list, so a text from Tom’s Phone always means “look at this now”.",
         where: "People & buttons ▸ Contacts; Safety ▸ Battery alerts",
       },
     ],
