@@ -168,7 +168,7 @@ const SECTIONS: Section[] = [
       },
       {
         title: "A choice of ringtone",
-        body: "Four to choose from: Two bells (the one it starts with), Rooster, Drum roll or Loud alarm. Choose one to hear it. Each one plays through, then the phone speaks, then it rings again, so with a longer ringtone the name comes round less often. For someone who needs more ringing to notice the phone, Two bells and Rooster can ring twice before the name; the other two are too long. The page says how often the name then comes round. How loud it rings is Ringing volume, whichever you choose.",
+        body: "Six to choose from: Two bells (the one it starts with), Soft chime, Low-pitched ring, Rooster, Drum roll or Loud alarm. Choose one to hear it. Soft chime is the gentle one, for a shared room. Low-pitched ring is worth trying for someone who is hard of hearing: high notes are usually lost first. Each one plays through, then the phone speaks, then it rings again, so with a longer ringtone the name comes round less often. For someone who needs more ringing to notice the phone, the four shorter ones can ring twice before the name; Drum roll and Loud alarm are too long. The page says how often the name then comes round. How loud it rings is Ringing volume, whichever you choose.",
         where: "Calls & voicemail ▸ Ringtone, Rings before the name",
       },
       {
