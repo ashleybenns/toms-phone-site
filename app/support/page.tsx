@@ -20,11 +20,11 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Can they still get out of it and into the normal phone?",
-    a: "Not by accident, which is the point. Tom's Phone becomes the home screen: any list or keypad has a big Back button, and a phone put down comes back to the home screen by itself. Getting to the helper settings needs a long, deliberate sideways slide along the top line, or seven quick taps on it — not something a wandering finger finds. You can add a PIN on top of that if they are the exploring sort.",
+    a: "Very hard to do by accident. Tom's Phone becomes the home screen: any list or keypad has a big Back button, and a phone put down comes back to the home screen by itself. Getting to the helper settings needs a long, deliberate sideways slide along the top line, or seven quick taps on it — not something a wandering finger finds. You can add a PIN on top of that if they are the exploring sort. What Tom's Phone cannot remove is the phone's own panel that pulls down from the top of the screen: on their screens it takes two swipes, and it holds Do Not Disturb and a way into the phone's settings. So the phone tells you when Do Not Disturb is left on: the top of their home screen says so, and whoever gets the battery texts is texted.",
   },
   {
     q: "What happens when somebody rings who is not in the contacts?",
-    a: "By default it rings as normal and shows as “Unknown” rather than a number they cannot place. If nuisance calls are the problem, there is a setting that lets only saved contacts ring — everything else is silently blocked before it disturbs them. Add the doctor and the pharmacy as contacts first. An incoming emergency number is never blocked, and blocking pauses itself for 48 hours after an emergency call, so the ambulance service or the surgery can always ring back.",
+    a: "By default it rings as normal and shows as “Unknown caller” rather than a number they cannot place. If nuisance calls are the problem, there is a setting that lets only saved contacts ring — everything else is silently blocked before it disturbs them. Add the doctor and the pharmacy as contacts first. An incoming emergency number is never blocked, and blocking pauses itself for 48 hours after an emergency call, so the emergency services can ring back.",
   },
   {
     q: "They will never listen to voicemail. Should I turn it off?",
@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: "Will I know if something is wrong?",
-    a: "You can be texted when the battery is low (once more if it stays unplugged), when it is back on charge — the most common reason a phone quietly stops working — and when SOS is pressed or cancelled. You are also texted if Do Not Disturb is left on for five minutes, because the phone may then not ring, and again when it is off; a nightly Do Not Disturb schedule means that text every night until you remove the schedule. Missed calls are not texted to you. What happens instead is at their end: if you have a button on their home screen and have turned the reminder on, their phone keeps reminding them about your missed call until a call between you connects (reaching voicemail counts; the phone cannot tell the difference).",
+    a: "You can be texted when the battery is low (once more if it stays unplugged), when it is back on charge, and when SOS is pressed or cancelled. Whoever gets the battery texts is also texted, at most once a day, if Do Not Disturb is left on for 5 minutes, because the phone may then not ring; the text saying it is off again goes to those who get the back-on-charge text. A nightly Do Not Disturb schedule means that text every night until you remove the schedule. Missed calls are not texted to you. What happens instead is at their end: if you have a button on their home screen and have turned the reminder on, their phone keeps reminding them about your missed call until a call between you connects (reaching voicemail counts; the phone cannot tell the difference).",
   },
   {
     q: "Can I see where their phone is?",
@@ -56,7 +56,7 @@ const FAQS = [
   },
   {
     q: "What happens to my information?",
-    a: "It stays on the phone. Contacts, settings, and medical information are never uploaded, and the app never reads the phone's own address book. The only thing that reaches us is a crash report, sent only on a connection that doesn't charge for data — normally Wi-Fi — and you can turn that off. The only thing that reaches anybody else is a battery or SOS text, to the contacts you choose. The full detail is in the privacy policy.",
+    a: "It stays on the phone. Contacts, settings, and medical information are never uploaded, and the app never reads the phone's own address book. The only thing that reaches us is a crash report, sent only on a connection that doesn't charge for data — normally Wi-Fi — and you can turn that off. The only things that reach anybody else are the texts you set up: the battery, Do Not Disturb and SOS alerts, and the helper PIN if you ask for it to be texted, each to the contacts you choose. The full detail is in the privacy policy.",
   },
 ];
 
@@ -117,7 +117,7 @@ const STEPS = [
   },
   {
     title: "Add a contact",
-    body: "“Add a contact” opens the same contact page the settings use: a name, a number and the colour of their button. It also asks whether the phone speaks a reminder after a missed call from them, and whether they are texted when the battery is low or SOS is pressed. The contact is saved when you press “Save and continue” at the end. Add the rest later, under People & buttons. Two to four people is usually right: a screen of eight names is harder to use than a screen of three.",
+    body: "“Add a contact” opens the same contact page the settings use: a name, a number and the colour of their button. It also asks whether the phone speaks a reminder after a missed call from them, and whether they are texted when the battery is low (the same switch covers Do Not Disturb left on) or SOS is pressed. The contact is saved when you press “Save and continue” at the end. Add the rest later, under People & buttons. Two to four people is usually right: a screen of eight names is harder to use than a screen of three.",
   },
   {
     title: "Choose the home buttons",
@@ -137,7 +137,7 @@ const STEPS = [
   },
   {
     title: "Make it the Home app, then save",
-    body: "This comes last, because Android shows the home screen as soon as you choose. The setup page then comes back where you left it, with what you entered kept. The Home app is what keeps the person using the phone out of the rest of it. Below that is a strip to practise getting back into the settings: slide across it, or tap it seven times. Then press “Save and continue”. If a step is still red, the settings open at Start here to finish it. Until both apps are set, the top of the home screen says so in red.",
+    body: "This comes last, because Android shows the home screen as soon as you choose. The setup page then comes back where you left it, with what you entered kept. Being the Home app is what makes Tom's Phone the screen the phone comes back to. Below that step is a strip to practise getting back into the settings: slide across it, or tap it seven times. Then press “Save and continue”. If a step is still red, the settings open at Start here to finish it; if no contact was added, they open at People & buttons. Until both apps are set, the top of the home screen says so in red.",
   },
   {
     title: "Take a backup, then hand it over",
@@ -257,6 +257,13 @@ export default function SupportPage() {
               will actually live in.
             </li>
             <li>
+              Leave Do Not Disturb off on their phone, and don&apos;t set a
+              Bedtime or Sleep schedule: they silence callers, and can silence
+              Tom&apos;s Phone&apos;s own ring and reminders as well. Device
+              setup has the menu paths, and advice on carrying the phone in a
+              pocket or bag, and on waking a screen that is off.
+            </li>
+            <li>
               Empty the recent apps screen when you have finished setting up.
               With gesture navigation on (Device setup explains it), a half
               swipe up can land the person there. Swipe up from the bottom edge
@@ -325,6 +332,12 @@ export default function SupportPage() {
         <p className="text-muted">
           There is no icon, on purpose, so it cannot be opened by accident —
           which does mean anyone else who looks after this phone needs telling.
+        </p>
+        <p className="text-muted">
+          After setup, every settings page closes by itself, back to the home
+          screen, after 2 minutes untouched, if you turn the screen off, or if
+          the phone rings. The contact page and the medical page lose anything
+          not saved, and say so at the top.
         </p>
 
         <div className="mt-5 rounded-2xl bg-wash p-5">
@@ -412,9 +425,27 @@ export default function SupportPage() {
             They are missing calls because the phone is silent
           </dt>
           <dd className="mt-1 mb-4 ml-0 text-muted">
-            Check Do Not Disturb and the ringer on the phone itself. Tom&apos;s
-            Phone stops the volume keys lowering the ring on its own screens, but
-            it cannot override a system-wide silent mode.
+            Check Do Not Disturb on the phone itself. While it is on, the top
+            of their home screen reads{" "}
+            <em>&ldquo;Do Not Disturb on&rdquo;</em>, and after 5 minutes
+            whoever gets the battery texts is texted. A ringer switched to
+            silent or vibrate is not the cause: Tom&apos;s Phone&apos;s ring is
+            still heard, and the volume keys cannot lower it on its own
+            screens. Then check <strong>Ringing volume</strong> under{" "}
+            <strong>Calls &amp; voicemail</strong>.
+          </dd>
+
+          <dt className="font-bold">
+            The top of the home screen says &ldquo;Not set up to make
+            calls&rdquo;
+          </dt>
+          <dd className="mt-1 mb-4 ml-0 text-muted">
+            Tom&apos;s Phone&apos;s permission to make calls is off, so no
+            button can dial, SOS included. Go to{" "}
+            <strong>Start here</strong> and use <strong>Allow calls</strong>.
+            Until then the missed-call reminders are silent, and a press on
+            SOS tells them to use another phone. If you get the SOS texts,
+            a second one says the phone could not call for help.
           </dd>
 
           <dt className="font-bold">The phone is dead every time you visit</dt>

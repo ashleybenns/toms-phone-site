@@ -114,7 +114,7 @@ const FOR_THEM = [
 const FOR_YOU = [
   {
     title: "Texts, only when something needs you",
-    body: "Texts to the people you opt in, one at a time: when the battery is low (once more if it stays unplugged), when it is back on charge, and when SOS is pressed or cancelled. Nothing else is texted unless you ask for it.",
+    body: "Texts to the people you opt in, one at a time: when the battery is low (once more if it stays unplugged), when it is back on charge, when Do Not Disturb has been left on, and when SOS is pressed or cancelled. Nothing else is texted unless you ask for it.",
   },
   {
     title: "As simple or as full as they can manage",
