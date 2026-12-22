@@ -8,7 +8,8 @@ import { Card, Container, H2, Hero } from "../_components/Chrome";
  * The home page carries the main things in USP order; this page carries all of them, grouped the
  * way the helper settings are, with each setting's own label (verbatim from TP_June26
  * app/src/main/res/values/strings.xml) and the page it is on. Every claim is pulled from AGENTS.md
- * (§5–§19) and checked against the app's code and strings on 2026-11-17: timings and ranges from
+ * (§5–§19) and checked against the app's code and strings on 2026-11-17 (the ringtone, short words,
+ * phone's voice and reminder sounds were added for 2.1.0, from strings.xml, on 2026-12-14): timings and ranges from
  * config/ConfigModels.kt (TapResponseConfig, NoTouchMargins), tap behaviour from ui/SeniorTapGesture.kt.
  * When a setting, label or range changes in the app, this page changes with it
  * (TP_June26 planning/PROPAGATION.md §1 and §3).
@@ -69,15 +70,16 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Missed calls, the simple way or the full way",
-        body: "A missed-call button shows who rang, by name, and one press calls them back. Or, for someone who can read a page, a list of every missed call. Choose one, not both; the settings warn you if you choose neither. A caller who isn’t in their contacts shows as “Unknown”, never as a number, and an unknown international number, or in the UK an unknown premium-rate number, is never offered for a call back, because some scam calls ring once hoping to be returned at a high charge.",
+        body: "A missed-call button shows who rang, by name, and one press calls them back. Or, for someone who can read a page, a list of every missed call. Choose one, not both; the settings warn you if you choose neither. A caller who isn’t in their contacts shows as “Unknown”, never as a number, and an unknown international or premium-rate number is never offered for a call back, because some scam calls ring once hoping to be returned at a high charge.",
         where: "People & buttons ▸ Home screen buttons",
       },
       {
         title: "Reminders to ring you back",
-        body: "If they miss a call from someone with a home button, the phone can say so out loud straight away (“Wanda, you missed a call from Ashley. Please call Ashley now.”) and keep saying it until a call between you connects. It is off until you turn it on for that person. Reaching voicemail counts as connecting, because the phone can’t tell the difference. The reminder is silent while there is no signal, and the top line says “No phone signal”.",
+        body: "If they miss a call from someone with a home button, the phone can say so out loud straight away (“Wanda, you missed a call from Ashley. Please call Ashley now.”) and keep saying it until a call between you connects. It is off until you turn it on for that person. Reaching voicemail counts as connecting, because the phone can’t tell the difference. The reminder is silent while there is no signal, and the top line says “No phone signal”. It is also silent if the phone isn’t set up to make calls, and the top line says so in red. While the battery is low as well, the reminder and the low-battery warning take turns, so they never speak over each other, and the reminder can come more or less often than the interval you chose.",
         points: [
           "Turn it on for each person: People & buttons ▸ Contacts",
           "How often it repeats, every 1½, 5 or 10 minutes: Calls & voicemail ▸ Missed-call reminder",
+          "The bells before the words, Gentle, Firm or Insistent: Calls & voicemail ▸ Missed-call reminder sound",
         ],
       },
     ],
@@ -133,6 +135,10 @@ const SECTIONS: Section[] = [
         where: "Screen & touch",
       },
       {
+        title: "Readable even if the brightness gets turned down",
+        body: "If the phone’s brightness is turned right down by accident, Tom’s Phone keeps its own screens bright enough to read in a lit room. In the dark it leaves the screen dim.",
+      },
+      {
         title: "The time, if it helps",
         body: "The time on the last of the lines at the top of the screen. Off unless you turn it on.",
         where: "Screen & touch ▸ Show the time",
@@ -157,8 +163,18 @@ const SECTIONS: Section[] = [
     features: [
       {
         title: "The ring says their name",
-        body: "Its own ringtone, and a voice: “Wanda, that’s your phone ringing.” It can say who is calling too. You choose who it names out loud: no one, people with a home button (the default), or everyone in their contacts, because the whole room hears the ring. An unknown number is never read out. The screen shows who is calling, by name, or “Unknown”.",
+        body: "A ringtone you choose, and a voice: “Wanda, that’s your phone ringing.” It can say who is calling too. You choose who it names out loud: no one, people with a home button (the default), or everyone in their contacts, because the whole room hears the ring. An unknown number is never read out. The screen shows who is calling, by name, or “Unknown caller”.",
         where: "Calls & voicemail ▸ Who the phone names out loud",
+      },
+      {
+        title: "A choice of ringtone",
+        body: "Six to choose from: Two bells (the one it starts with), Soft chime, Low-pitched ring, Rooster, Drum roll or Loud alarm. Choose one to hear it. Soft chime is the gentle one, for a shared room. Low-pitched ring is worth trying for someone who is hard of hearing: high notes are usually lost first. Each one plays through, then the phone speaks, then it rings again, so with a longer ringtone the name comes round less often. For someone who needs more ringing to notice the phone, the four shorter ones can ring twice before the name; Drum roll and Loud alarm are too long. The page says how often the name then comes round. How loud it rings is Ringing volume, whichever you choose.",
+        where: "Calls & voicemail ▸ Ringtone, Rings before the name",
+      },
+      {
+        title: "A whole sentence, or just the names",
+        body: "Full is a sentence over the ring: “Wanda, Ashley is calling”. Short is just the names, “Wanda! Ashley!”, so the name comes round a little sooner; a caller the phone doesn’t name is “Wanda! Phone!”. The missed-call reminder shortens with it, to “Wanda! Call Ashley!”. Low-battery warnings don’t change. It starts on Full, and after a change the new words take a few seconds to be ready.",
+        where: "Calls & voicemail ▸ Words for the ring and the reminder",
       },
       {
         title: "Big buttons to answer and end",
@@ -166,7 +182,7 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Loud, and it stays loud",
-        body: "Calls start on the loudspeaker at the volume you set, and go back to it after every call. The volume keys can’t turn the phone down by accident. You set how loud the caller’s voice is and how loud it rings.",
+        body: "Calls start on the loudspeaker at the volume you set, and go back to it after every call. The volume buttons on the side can’t turn the phone down by accident. You set how loud the caller’s voice is and how loud it rings.",
         where: "Calls & voicemail ▸ Call volume (caller’s voice), Ringing volume",
       },
       {
@@ -181,8 +197,23 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Spoken prompts, at the speed they follow",
-        body: "The phone says “Calling Sarah” before it dials, and if nobody answered, it says so when they’re back on the home screen. The low battery warning and the missed-call reminder speak too. Choose Normal, Slower or Slowest. Hear it buttons let you listen to the real ring, reminder and battery warning before they do.",
+        body: "The phone says “Calling Sarah” before it dials, and if nobody answered, it says so, and the call screen shows the same words for a few seconds. If a call from the home screen never starts, the top line says “Call did not go through” for a few seconds. The low-battery warning and the missed-call reminder speak too. Choose Normal, Slower or Slowest. Buttons marked “Hear the ring” and “Hear the reminder”, and “Hear the battery warning” under Safety, play the real thing so you hear it first.",
         where: "Calls & voicemail ▸ Speaking speed",
+      },
+      {
+        title: "A female or a male voice",
+        body: "Choose the voice for everything the phone says: “Calling Sarah”, the reminders, the battery warning and the voice over the ring. Both are British English, and a Hear it button plays your choice. On a phone that doesn’t have these two voices, the phone speaks in its own voice and the setting tells you so.",
+        where: "Calls & voicemail ▸ Female or male voice",
+      },
+      {
+        title: "The phone’s voice, at its own volume",
+        body: "Set how loud the phone speaks on the home screen: “Calling Sarah”, how a call ended, “Phone is charging”. It can be turned down but never off, the volume buttons on the side don’t change it, and it is still heard when the phone is on silent. The voice over the ring and the reminders follow Ringing volume instead.",
+        where: "Calls & voicemail ▸ Speaking volume (phone’s voice)",
+      },
+      {
+        title: "A sound before the words, and a different one for the battery",
+        body: "Bells come before a missed-call reminder and beeps before a low-battery warning, so the person using the phone can tell the two apart before it speaks. Each is Gentle, Firm or Insistent, and starts on Firm. For the reminder: one soft ding-dong, a chime, or a brighter one that rings three times. For the battery: two soft beeps, three beeps, or three quick bursts of three. Choose Insistent if reminders are going unnoticed; to make either louder, use Ringing volume.",
+        where: "Calls & voicemail ▸ Missed-call reminder sound; Safety ▸ Low-battery warning sound",
       },
       {
         title: "Vibrate when ringing",
@@ -196,12 +227,12 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Voicemail they can use",
-        body: "A Voicemail button that reads “New Voicemail” when a message is waiting, if the network says so. It opens a keypad for the voicemail’s spoken menu or PIN, with a big End call. You can set the voicemail number if the SIM doesn’t supply one.",
-        where: "Calls & voicemail ▸ Voicemail number",
+        body: "A Voicemail button that reads “New Voicemail” when a message is waiting, if the network says so. It opens a keypad for the voicemail’s spoken menu or PIN, with a big End call. You can set the voicemail number if the SIM doesn’t supply one. If they will never listen to messages, the same page has advice on having the phone company turn voicemail off.",
+        where: "Calls & voicemail ▸ Voicemail number, Show a keypad during voicemail",
       },
       {
         title: "A keypad for numbers that answer with a menu",
-        body: "Some numbers answer with “press 1 for appointments”. Turn on Keep the keypad during the call and every call dialled from the Keypad button, family included, stays on the keypad, with a big End call. It is off unless you turn it on. During those calls they won’t see who they are calling or the loudspeaker button, though the call still starts on the loudspeaker. If they couldn’t work a menu, make the call from the Keypad yourself, answer the menu, and stay with them for the call. A call from a named button never shows the keys, and an emergency call always uses the usual call screen.",
+        body: "Some numbers answer with “press 1 for appointments”. Turn on Keep the keypad during the call and every call dialled from the Keypad button, family included, stays on the keypad, with a big End call. It is off unless you turn it on. During those calls they won’t see the loudspeaker button, though the call still starts on the loudspeaker, and the name of a contact they dialled shows only until the first key is pressed. If they couldn’t work a menu, make the call from the Keypad yourself, answer the menu, and stay with them for the call. A call from a named button never shows the keys, and an emergency call always uses the usual call screen.",
         where: "Calls & voicemail ▸ Keep the keypad during the call",
       },
       {
@@ -223,6 +254,11 @@ const SECTIONS: Section[] = [
         where: "Safety ▸ Emergency SOS, Taps to call for help",
       },
       {
+        title: "It says so if it can’t make calls",
+        body: "Calls depend on a permission you give during setup, and it can be turned off later in the phone’s own settings. If that happens, the top line of the home screen reads “Not set up to make calls” in red, a call button says “This phone is not set up to make calls.” in place of “Calling Sarah”, and SOS says the same at once and adds “Use another phone.” Anyone who gets SOS texts is then texted that the phone could not call for help. Your settings show it in red too.",
+        where: "Start here ▸ Calling",
+      },
+      {
         title: "A test call before it goes live",
         body: "Pick a contact or type a number. The next press of SOS runs the real confirmation and the real call to that number, marked as a test, with the texts marked TEST. Then make SOS live.",
         where: "Safety ▸ Make a test call",
@@ -239,7 +275,7 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Texts to you, only when something needs you",
-        body: "To the people you choose, one at a time: when the battery is low (and once more if it stays unplugged), when it is back on charge, when SOS is pressed, and when an SOS is cancelled before the call. At your request it can also send a test battery text, and your helper PIN once when you set it. That is the whole list, so a text from Tom’s Phone always means “look at this now”.",
+        body: "To the people you choose, one at a time: when the battery is low (and once more if it stays unplugged), when it is back on charge, when Do Not Disturb has been left on for five minutes (the phone may then not ring) and again when it is off, when SOS is pressed, and when an SOS ends without a call (cancelled, or the phone isn’t set up to make calls). While Do Not Disturb is on, the top of their home screen says so too. At your request it can also send a test battery text, and your helper PIN once when you set it. That is the whole list, so a text from Tom’s Phone always means “look at this now”.",
         where: "People & buttons ▸ Contacts; Safety ▸ Battery alerts",
       },
     ],
@@ -262,7 +298,7 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Advice on the phone’s own settings",
-        body: "Screen lock None, SIM PIN off, brightness, gesture navigation, the digital assistant, accessibility shortcuts, notifications and Do Not Disturb, and battery saving, each with the menu path on most phones and on a Samsung. A green tick shows where the app can see it’s already done. Tom’s Phone changes none of them.",
+        body: "Screen lock None, SIM PIN off, brightness, gesture navigation, the digital assistant, accessibility shortcuts, notifications and Do Not Disturb, battery saving, waking a screen that is off, and carrying the phone in a pocket or bag, each with the menu path on most phones and on a Samsung. A green tick shows where the app can see it’s already done. Tom’s Phone changes none of them.",
         where: "Device setup",
       },
       {
@@ -271,7 +307,7 @@ const SECTIONS: Section[] = [
       },
       {
         title: "Back up and restore",
-        body: "Save the setup (their name, contacts, buttons and settings) to a file, and restore it on a new phone. The medical information and the PIN stay on the phone they were typed into.",
+        body: "Save the setup (their name, contacts, buttons and settings) to a file, and restore it on a new phone, from the first setup page or from Admin. The medical information and the PIN stay on the phone they were typed into.",
         where: "Admin ▸ Back up & restore",
       },
       {

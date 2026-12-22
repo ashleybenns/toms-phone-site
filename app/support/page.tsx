@@ -20,11 +20,15 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Can they still get out of it and into the normal phone?",
-    a: "Not by accident, which is the point. Tom's Phone becomes the home screen: any list or keypad has a big Back button, and a phone put down comes back to the home screen by itself. Getting to the helper settings needs a long, deliberate sideways slide along the top line — not something a wandering finger finds. You can add a PIN on top of that if they are the exploring sort.",
+    a: "Very hard to do by accident. Tom's Phone becomes the home screen: any list or keypad has a big Back button, and a phone put down comes back to the home screen by itself. Getting to the helper settings needs a long, deliberate sideways slide along the top line, or seven quick taps on it — not something a wandering finger finds. You can add a PIN on top of that if they are the exploring sort. What Tom's Phone cannot remove is the phone's own panel that pulls down from the top of the screen: on their screens it takes two swipes, and it holds Do Not Disturb and a way into the phone's settings. So the phone tells you when Do Not Disturb is left on: the top of their home screen says so, and whoever gets the battery texts is texted.",
   },
   {
     q: "What happens when somebody rings who is not in the contacts?",
-    a: "By default it rings as normal and shows as “Unknown” rather than a number they cannot place. If nuisance calls are the problem, there is a setting that lets only saved contacts ring — everything else is silently blocked before it disturbs them. Add the doctor and the pharmacy as contacts first. An incoming emergency number is never blocked, and blocking pauses itself for 48 hours after an emergency call, so the ambulance service or the surgery can always ring back.",
+    a: "By default it rings as normal and shows as “Unknown caller” rather than a number they cannot place. If nuisance calls are the problem, there is a setting that lets only saved contacts ring — everything else is silently blocked before it disturbs them. Add the doctor and the pharmacy as contacts first. An incoming emergency number is never blocked, and blocking pauses itself for 48 hours after an emergency call, so the emergency services can ring back.",
+  },
+  {
+    q: "They will never listen to voicemail. Should I turn it off?",
+    a: "Usually, yes. A caller who leaves a message thinks it has been heard, and it never is. Voicemail is set by the phone company, not the phone, so ask them to turn it off; not every plan allows it, and Tom's Phone cannot do it for you. A caller then gets no answer, and can ring again or ring you, so make sure the surgery and anyone else who matters has your number. If you added a Voicemail button to the home screen, take it off too. The same advice is in the helper settings, under Calls & voicemail.",
   },
   {
     q: "Does the SOS button call 999 straight away?",
@@ -32,7 +36,7 @@ const FAQS = [
   },
   {
     q: "Will I know if something is wrong?",
-    a: "You can be texted when the battery is low (once more if it stays unplugged), when it is back on charge — the most common reason a phone quietly stops working — and when SOS is pressed or cancelled. Missed calls are not texted to you. What happens instead is at their end: if you have a button on their home screen and have turned the reminder on, their phone keeps reminding them about your missed call until a call between you connects (reaching voicemail counts; the phone cannot tell the difference).",
+    a: "You can be texted when the battery is low (once more if it stays unplugged), when it is back on charge, and when SOS is pressed or cancelled. Whoever gets the battery texts is also texted, at most once a day, if Do Not Disturb is left on for 5 minutes, because the phone may then not ring; the text saying it is off again goes to those who get the back-on-charge text. A nightly Do Not Disturb schedule means that text every night until you remove the schedule. Missed calls are not texted to you. What happens instead is at their end: if you have a button on their home screen and have turned the reminder on, their phone keeps reminding them about your missed call until a call between you connects (reaching voicemail counts; the phone cannot tell the difference).",
   },
   {
     q: "Can I see where their phone is?",
@@ -40,7 +44,7 @@ const FAQS = [
   },
   {
     q: "I have forgotten the helper PIN.",
-    a: "The PIN prompt has a “Forgot PIN?” button, and it goes to the one way past a forgotten PIN: resetting the app, which clears everything and starts again at first-launch. That is why the backup exists — export your settings from Admin when you finish setting up, keep the file somewhere safe, and a forgotten PIN costs you five minutes instead of an evening. The backup does not carry the medical information, so keep that written down as well. The PIN never blocks the emergency medical information itself.",
+    a: "When you set a PIN, the app offers to text it to people you trust. “Forgot PIN?” on the PIN prompt says when it was texted, so whoever has it can look in their messages. It never offers a reset to whoever is holding the phone. If the text can't be found, the only way back in is to clear Tom's Phone's storage in the phone's own settings and set up again. That is why the backup exists — export your settings from Admin when you finish setting up, keep the file somewhere safe, and a forgotten PIN costs you five minutes instead of an evening. The backup does not carry the medical information, so keep that written down as well. The PIN never blocks the emergency medical information itself.",
   },
   {
     q: "Can I try it on my own phone first?",
@@ -52,7 +56,7 @@ const FAQS = [
   },
   {
     q: "What happens to my information?",
-    a: "It stays on the phone. Contacts, settings, and medical information are never uploaded, and the app never reads the phone's own address book. The only thing that reaches us is a crash report, sent only on a connection that doesn't charge for data — normally Wi-Fi — and you can turn that off. The only thing that reaches anybody else is a battery or SOS text, to the contacts you choose. The full detail is in the privacy policy.",
+    a: "It stays on the phone. Contacts, settings, and medical information are never uploaded, and the app never reads the phone's own address book. The only thing that reaches us is a crash report, sent only on a connection that doesn't charge for data — normally Wi-Fi — and you can turn that off. The only things that reach anybody else are the texts you set up: the battery, Do Not Disturb and SOS alerts, and the helper PIN if you ask for it to be texted, each to the contacts you choose. The full detail is in the privacy policy.",
   },
 ];
 
@@ -92,30 +96,48 @@ const SECTIONS: [string, string][] = [
   ],
 ];
 
+/**
+ * The setup page's steps, in the app's own order (OnboardingActivity in the TP_June26 repo) and
+ * with its own button names. Rewritten for 2.1.0, when setup became a tour: each step's button
+ * opens the real settings page, and the Home app moved to the end. If the order here and the order
+ * on the phone ever differ, the phone is right.
+ */
 const STEPS = [
   {
     title: "Install it and open it",
-    body: "Get Tom's Phone from Google Play on the phone the person will use. It opens into a short setup rather than straight into the finished screen.",
+    body: "Get Tom's Phone from Google Play on the phone the person will use. It opens on a setup page: one page you work down, with a button at each step. Most steps can be left for later. If you have a backup file from this phone or another one, “Restore from a backup” at the top brings back the name, contacts, buttons and settings. You still make it the Phone and Home app, fill in the medical information, and make SOS live again.",
   },
   {
     title: "Put their name in",
-    body: "Setup asks for this first. The top of the screen then reads “[Name]'s Phone” when nothing else is happening, which is quietly reassuring on a phone that is not theirs by habit yet.",
+    body: "The top of the home screen then reads “[Name]'s Phone” when nothing else is happening, which is quietly reassuring on a phone that is not theirs by habit yet.",
   },
   {
-    title: "Let it be the Home and Phone app",
-    body: "Setup asks for the Phone app first, then the Home app. Choosing the Home app takes you to the home screen, so it comes last. Both matter: the Phone app is what lets calls use the big, simple call screen, and the Home app is what stops them getting lost. Until both are set, the top of the home screen says so in red. The same two steps are under Start here in the settings, along with allowing calls.",
+    title: "Make it the Phone app, and allow calls",
+    body: "“Set as Phone app” is what lets calls ring, answer and dial on the big, simple screens. The app also needs your permission to make calls. Making it the Phone app usually gives that, so “Allow calls” may already show a tick. Without it no button can dial, SOS included. The person using the phone is never asked.",
   },
   {
-    title: "Add the people who matter",
-    body: "Two to four is usually right. Each gets a large button in a colour you choose. Resist adding everybody — a screen of eight names is harder to use than a screen of three, and choosing is the part that is difficult.",
+    title: "Add a contact",
+    body: "“Add a contact” opens the same contact page the settings use: a name, a number and the colour of their button. It also asks whether the phone speaks a reminder after a missed call from them, and whether they are texted when the battery is low (the same switch covers Do Not Disturb left on) or SOS is pressed. The contact is saved when you press “Save and continue” at the end. Add the rest later, under People & buttons. Two to four people is usually right: a screen of eight names is harder to use than a screen of three.",
+  },
+  {
+    title: "Choose the home buttons",
+    body: "“Choose home buttons” is where you add the extra buttons and see how the home screen will look. The one worth adding is the Missed-call button: it shows who rang and wasn't answered, and one press calls them back. Without it, a missed call from anyone with no button of their own can't be returned from this phone. The setup page says so in amber until you add one. There is a Missed-calls list instead, for someone who can work a page: choose one, not both. Contacts, Keypad, Voicemail and Screen off are there too. Add one only if it will be used.",
+  },
+  {
+    title: "Set how a touch counts",
+    body: "Best done with the person who will use the phone. “Open the tap test” has a big button to try each way of pressing: “Tap and release” suits most people, “Tap and hold” helps when fingers brush the screen by accident, and “Accumulating touch” adds up several touches for a very shaky hand. “Set the no-touch margins” leaves empty space at the sides and bottom, so a hand gripping the phone does not press a button.",
   },
   {
     title: "Set up the SOS button",
-    body: "Check what it calls — the emergency services, normally the regional number — and choose who gets a text. Then use the test mode and watch them try it, because a button nobody has ever pressed is not a safety feature.",
+    body: "SOS calls the emergency services. It starts in TEST: the button is amber and reads “SOS (TEST)”, pressing it calls nobody, and any SOS texts are marked TEST. It protects nobody until you make it live, when it turns red. “Set up SOS” opens the Safety page: check the number it will call, choose how many taps it needs, and make it live. To try the real thing without ringing 999, finish setup first. Then use “Make a test call” on the Safety page, with your own mobile as the number. SOS rings it once, and you have ten minutes to press SOS on the home screen. Let the person who will use the phone do the pressing: a button nobody has ever pressed is not a safety feature.",
   },
   {
     title: "Fill in the medical information",
-    body: "Allergies, medications, conditions, and who to contact. It opens without a PIN from the SOS and call screens. Fill in the phone's own emergency information as well, in the phone's settings under Safety and emergency — that is the one ambulance crews are trained to look for.",
+    body: "Allergies, medications, conditions, and who to contact. Pressing SOS shows a Medical button, and holding it opens this with no PIN, so put in only what you are content for anyone holding the phone to see. Fill in the phone's own emergency information as well, in the phone's settings, usually under Safety and emergency. It works even when Tom's Phone is not on the screen.",
+  },
+  {
+    title: "Make it the Home app, then save",
+    body: "This comes last, because Android shows the home screen as soon as you choose. The setup page then comes back where you left it, with what you entered kept. Being the Home app is what makes Tom's Phone the screen the phone comes back to. Below that step is a strip to practise getting back into the settings: slide across it, or tap it seven times. Then press “Save and continue”. If a step is still red, the settings open at Start here to finish it; if no contact was added, they open at People & buttons. Until both apps are set, the top of the home screen says so in red.",
   },
   {
     title: "Take a backup, then hand it over",
@@ -235,6 +257,13 @@ export default function SupportPage() {
               will actually live in.
             </li>
             <li>
+              Leave Do Not Disturb off on their phone, and don&apos;t set a
+              Bedtime or Sleep schedule: they silence callers, and can silence
+              Tom&apos;s Phone&apos;s own ring and reminders as well. Device
+              setup has the menu paths, and advice on carrying the phone in a
+              pocket or bag, and on waking a screen that is off.
+            </li>
+            <li>
               Empty the recent apps screen when you have finished setting up.
               With gesture navigation on (Device setup explains it), a half
               swipe up can land the person there. Swipe up from the bottom edge
@@ -291,26 +320,34 @@ export default function SupportPage() {
         <H2>Getting back into the helper settings</H2>
         <p>
           <strong>
-            Slide a finger sideways along the top line of the home screen — the
-            line with their name on.
+            Slide a finger sideways along the top line of the home screen, the
+            one that usually shows their name, or tap that line seven times,
+            quickly.
           </strong>{" "}
-          Not a tap, not a long press: a long, deliberate slide, most of the
-          width of the screen. A short flick will not do it, and it has to be
-          that top line rather than the ones below it.
+          The slide is a long, deliberate one, about half the width of the
+          screen; a short flick will not do it. Either way it has to be that top line
+          rather than the ones below it. The setup page has a strip to practise
+          on.
         </p>
         <p className="text-muted">
           There is no icon, on purpose, so it cannot be opened by accident —
           which does mean anyone else who looks after this phone needs telling.
         </p>
+        <p className="text-muted">
+          After setup, every settings page closes by itself, back to the home
+          screen, after 2 minutes untouched, if you turn the screen off, or if
+          the phone rings. The contact page and the medical page lose anything
+          not saved, and say so at the top.
+        </p>
 
         <div className="mt-5 rounded-2xl bg-wash p-5">
           <h3 className="mt-0 mb-2 font-bold">
-            If the gesture is forgotten, or does not work
+            If it is forgotten, or does not work
           </h3>
           <p className="m-0 text-muted">
             You are never locked out. Hand the home screen back to the
             phone&apos;s own launcher first — this needs nothing from Tom&apos;s
-            Phone, so it works even when the slide will not:
+            Phone, so it works even when the slide and the taps will not:
           </p>
           <ol className="mt-3 mb-0 list-decimal pl-5 text-muted">
             <li>
@@ -328,7 +365,7 @@ export default function SupportPage() {
           <p className="mt-3 mb-0 text-muted">
             The phone now behaves like an ordinary phone again, and Tom&apos;s
             Phone appears in the app list like any other app. Open it from there
-            and try the slide once more, unhurried, with no risk of the person
+            and try again, unhurried, with no risk of the person
             watching over your shoulder. Nothing is lost — your contacts and
             setup are exactly as you left them, and you can set it back as the
             Home app when you are done.
@@ -367,11 +404,11 @@ export default function SupportPage() {
           <dd className="mt-1 mb-4 ml-0 text-muted">
             Something has taken the Home role back — usually a system update, or
             a tap on &ldquo;always&rdquo; against another launcher. Open
-            Tom&apos;s Phone from the app list, slide along the top line to reach
-            the settings, then go to <strong>Start here</strong> and use{" "}
+            Tom&apos;s Phone from the app list, slide along the top line (or tap it
+            seven times) to reach the settings, then go to <strong>Start here</strong> and use{" "}
             <strong>Set as Home app</strong>. The first settings screen will
             already be showing{" "}
-            <em>&ldquo;Not set as the Home app yet&rdquo;</em> so you can see at
+            <em>&ldquo;Not the Home app yet&rdquo;</em> so you can see at
             a glance that this is what happened.
           </dd>
 
@@ -380,7 +417,7 @@ export default function SupportPage() {
             The Phone role has been lost in the same way. Same place —{" "}
             <strong>Start here</strong>, then <strong>Set as Phone app</strong>.
             The first settings screen shows{" "}
-            <em>&ldquo;Not set as the Phone app yet&rdquo;</em> while it is
+            <em>&ldquo;Not the Phone app yet&rdquo;</em> while it is
             missing.
           </dd>
 
@@ -388,9 +425,27 @@ export default function SupportPage() {
             They are missing calls because the phone is silent
           </dt>
           <dd className="mt-1 mb-4 ml-0 text-muted">
-            Check Do Not Disturb and the ringer on the phone itself. Tom&apos;s
-            Phone stops the volume keys lowering the ring on its own screens, but
-            it cannot override a system-wide silent mode.
+            Check Do Not Disturb on the phone itself. While it is on, the top
+            of their home screen reads{" "}
+            <em>&ldquo;Do Not Disturb on&rdquo;</em>, and after 5 minutes
+            whoever gets the battery texts is texted. A ringer switched to
+            silent or vibrate is not the cause: Tom&apos;s Phone&apos;s ring is
+            still heard, and the volume keys cannot lower it on its own
+            screens. Then check <strong>Ringing volume</strong> under{" "}
+            <strong>Calls &amp; voicemail</strong>.
+          </dd>
+
+          <dt className="font-bold">
+            The top of the home screen says &ldquo;Not set up to make
+            calls&rdquo;
+          </dt>
+          <dd className="mt-1 mb-4 ml-0 text-muted">
+            Tom&apos;s Phone&apos;s permission to make calls is off, so no
+            button can dial, SOS included. Go to{" "}
+            <strong>Start here</strong> and use <strong>Allow calls</strong>.
+            Until then the missed-call reminders are silent, and a press on
+            SOS tells them to use another phone. If you get the SOS texts,
+            a second one says the phone could not call for help.
           </dd>
 
           <dt className="font-bold">The phone is dead every time you visit</dt>
