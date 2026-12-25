@@ -68,8 +68,8 @@ const FAQS = [
 const SECTIONS: [string, string][] = [
   ["Start here", "Name, making this the Home and Phone app, and allowing calls."],
   [
-    "Device setup",
-    "The phone's own settings that matter: screen lock, SIM PIN, brightness, navigation, assistant, notifications, battery. Advice only — Tom's Phone changes none of them.",
+    "The phone's own settings",
+    "Screen lock, SIM PIN, brightness, navigation, assistant, notifications, battery: set in the phone's own Settings, not here. Advice only — Tom's Phone changes none of them.",
   ],
   ["People & buttons", "Contacts, and which of them get a button on the home screen."],
   ["Safety", "SOS emergency button and its test call, medical information, and battery alerts."],
@@ -236,7 +236,7 @@ export default function SupportPage() {
             </li>
             <li>
               Empty the recent apps screen when you have finished setting up.
-              With gesture navigation on (Device setup explains it), a half
+              With gesture navigation on (The phone&apos;s own settings explains it), a half
               swipe up can land the person there. Swipe up from the bottom edge
               and hold, then tap Clear all (Close all on a Samsung). On a
               Samsung, also tap the three dots, then Settings, and turn off

@@ -143,7 +143,7 @@ export default function TermsPage() {
             receive text alerts up to date;
           </li>
           <li>
-            follows the Device setup advice in the app (screen lock, SIM PIN,
+            follows The phone&apos;s own settings advice in the app (screen lock, SIM PIN,
             battery settings and the rest) — Tom&apos;s Phone advises on the
             phone&apos;s own settings and never changes one;
           </li>

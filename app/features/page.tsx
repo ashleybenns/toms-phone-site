@@ -263,7 +263,7 @@ const SECTIONS: Section[] = [
       {
         title: "Advice on the phone’s own settings",
         body: "Screen lock None, SIM PIN off, brightness, gesture navigation, the digital assistant, accessibility shortcuts, notifications and Do Not Disturb, and battery saving, each with the menu path on most phones and on a Samsung. A green tick shows where the app can see it’s already done. Tom’s Phone changes none of them.",
-        where: "Device setup",
+        where: "The phone’s own settings",
       },
       {
         title: "A search box over every setting",
