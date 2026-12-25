@@ -68,8 +68,8 @@ const FAQS = [
 const SECTIONS: [string, string][] = [
   ["Start here", "Name, making this the Home and Phone app, and allowing calls."],
   [
-    "Device setup",
-    "The phone's own settings that matter: screen lock, SIM PIN, brightness, navigation, assistant, notifications, battery. Advice only — Tom's Phone changes none of them.",
+    "The phone's own settings",
+    "Screen lock, SIM PIN, brightness, navigation, assistant, notifications, battery: set in the phone's own Settings, not here. Advice only — Tom's Phone changes none of them.",
   ],
   ["People & buttons", "Contacts, and which of them get a button on the home screen."],
   ["Safety", "SOS emergency button and its test call, medical information, and battery alerts."],
@@ -100,6 +100,10 @@ const STEPS = [
   {
     title: "Put their name in",
     body: "Setup asks for this first. The top of the screen then reads “[Name]'s Phone” when nothing else is happening, which is quietly reassuring on a phone that is not theirs by habit yet.",
+  },
+  {
+    title: "Do the phone's own settings",
+    body: "Screen lock, SIM PIN, brightness, notifications and a few more live in the phone's own Settings, not in Tom's Phone, which only advises. “Open the phone's own settings” opens the app's page for them, with a button to the phone's Settings where there is one and the menu path where there isn't. It is easiest now, before the Home app changes: once Tom's Phone is the Home app, pressing Home lands on its screen rather than back here.",
   },
   {
     title: "Let it be the Home and Phone app",
@@ -236,7 +240,7 @@ export default function SupportPage() {
             </li>
             <li>
               Empty the recent apps screen when you have finished setting up.
-              With gesture navigation on (Device setup explains it), a half
+              With gesture navigation on (The phone&apos;s own settings explains it), a half
               swipe up can land the person there. Swipe up from the bottom edge
               and hold, then tap Clear all (Close all on a Samsung). On a
               Samsung, also tap the three dots, then Settings, and turn off
