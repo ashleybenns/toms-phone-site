@@ -102,6 +102,10 @@ const STEPS = [
     body: "Setup asks for this first. The top of the screen then reads “[Name]'s Phone” when nothing else is happening, which is quietly reassuring on a phone that is not theirs by habit yet.",
   },
   {
+    title: "Do the phone's own settings",
+    body: "Screen lock, SIM PIN, brightness, notifications and a few more live in the phone's own Settings, not in Tom's Phone, which only advises. “Open the phone's own settings” opens the app's page for them, with a button to the phone's Settings where there is one and the menu path where there isn't. It is easiest now, before the Home app changes: once Tom's Phone is the Home app, pressing Home lands on its screen rather than back here.",
+  },
+  {
     title: "Let it be the Home and Phone app",
     body: "Setup asks for the Phone app first, then the Home app. Choosing the Home app takes you to the home screen, so it comes last. Both matter: the Phone app is what lets calls use the big, simple call screen, and the Home app is what stops them getting lost. Until both are set, the top of the home screen says so in red. The same two steps are under Start here in the settings, along with allowing calls.",
   },
