@@ -51,6 +51,10 @@ const FAQS = [
     a: "Yes, and it is a good idea. Install it, set it as the Home and Phone app, and use it for an afternoon. When you are done, the Exit app button in the helper settings takes you to the Android settings for choosing your home screen and dialler, and you set them back to your usual ones. One thing to know before you pay: a purchase belongs to a Google account rather than to a handset, so buy it on the phone they will actually use, with whatever account that phone is signed in to.",
   },
   {
+    q: "How do I update it when a new version comes out?",
+    a: "Normally you do nothing. Google Play updates apps by itself when the phone is idle on Wi-Fi, usually overnight on the charger. Tom's Phone stays the Home app and comes straight back after the install, with the contacts, settings and the purchase as they were. Play holds off while an app is in use, so a phone whose screen is always on may wait until the screen has been off for a while. To update by hand, there is no need to change the Home app: in the helper settings open The phone's own settings, and under Battery saving press “Open Tom's Phone's app info”. At the bottom of that page is a link to the app's page in the Play Store (Samsung calls it “App details in store”), and the Update button is there. We did this on a Samsung S22 going from 2.0.7 to 2.1.0: nothing was lost and it still showed as bought. Read What's new on that page: it sometimes asks you to check one thing afterwards.",
+  },
+  {
     q: "Does it work on an iPhone?",
     a: "No. Apple does not let an app replace the home screen and the dialler, which is what makes this work. Android only.",
   },
