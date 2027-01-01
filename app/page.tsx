@@ -79,7 +79,7 @@ const SHOTS = [
   },
   {
     src: "/screenshots/08_settings_hub.png",
-    alt: "The Helper settings page: Start here, Device setup, People & buttons, Safety",
+    alt: "The Helper settings page: Start here, The phone’s own settings, People & buttons, Safety",
     caption: "A settings area the person is not shown.",
   },
 ];
