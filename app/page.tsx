@@ -33,12 +33,12 @@ const PLAY_URL =
   "https://play.google.com/store/apps/details?id=com.ashbashapps.tomsphone";
 
 /**
- * false until Tom's Phone 2.0 is live on Google Play. Set 2026-11-17: the Play page above returned
- * 404 while the developer account moved to an organisation account. While false, the hero shows
- * "Coming soon to Google Play" with no link. Set it to true when the listing is live; that is a
- * line in TP_June26 planning/PROPAGATION.md §7 "When the app goes live on Google Play".
+ * While false, the hero shows "Coming soon to Google Play" with no link. It was false from
+ * 2026-11-17 (the Play page returned 404 while the developer account moved to an organisation
+ * account) until 2027-01-01, the day after 2.1.0 went live in production (TP_June26
+ * planning/PROPAGATION.md §7 "When the app goes live on Google Play").
  */
-const PLAY_LIVE = false;
+const PLAY_LIVE = true;
 
 /** The eight listing screenshots (TP_June26 art/play_listing/phone), with the USP captions. */
 const SHOTS = [
@@ -79,7 +79,7 @@ const SHOTS = [
   },
   {
     src: "/screenshots/08_settings_hub.png",
-    alt: "The Helper settings page: Start here, Device setup, People & buttons, Safety",
+    alt: "The Helper settings page: Start here, The phone’s own settings, People & buttons, Safety",
     caption: "A settings area the person is not shown.",
   },
 ];
@@ -114,7 +114,7 @@ const FOR_THEM = [
 const FOR_YOU = [
   {
     title: "Texts, only when something needs you",
-    body: "Texts to the people you opt in, one at a time: when the battery is low (once more if it stays unplugged), when it is back on charge, and when SOS is pressed or cancelled. Nothing else is texted unless you ask for it.",
+    body: "Texts to the people you opt in, one at a time: when the battery is low (once more if it stays unplugged), when it is back on charge, when Do Not Disturb has been left on, and when SOS is pressed or cancelled. Nothing else is texted unless you ask for it.",
   },
   {
     title: "As simple or as full as they can manage",
