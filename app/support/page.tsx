@@ -267,8 +267,8 @@ export default function SupportPage() {
             <li>
               Leave Do Not Disturb off on their phone, and don&apos;t set a
               Bedtime or Sleep schedule: they silence callers, and can silence
-              Tom&apos;s Phone&apos;s own ring and reminders as well. Device
-              setup has the menu paths, and advice on carrying the phone in a
+              Tom&apos;s Phone&apos;s own ring and reminders as well. The
+              phone&apos;s own settings has the menu paths, and advice on carrying the phone in a
               pocket or bag, and on waking a screen that is off.
             </li>
             <li>
