@@ -33,12 +33,12 @@ const PLAY_URL =
   "https://play.google.com/store/apps/details?id=com.ashbashapps.tomsphone";
 
 /**
- * false until Tom's Phone 2.0 is live on Google Play. Set 2026-11-17: the Play page above returned
- * 404 while the developer account moved to an organisation account. While false, the hero shows
- * "Coming soon to Google Play" with no link. Set it to true when the listing is live; that is a
- * line in TP_June26 planning/PROPAGATION.md §7 "When the app goes live on Google Play".
+ * While false, the hero shows "Coming soon to Google Play" with no link. It was false from
+ * 2026-11-17 (the Play page returned 404 while the developer account moved to an organisation
+ * account) until 2027-01-01, the day after 2.1.0 went live in production (TP_June26
+ * planning/PROPAGATION.md §7 "When the app goes live on Google Play").
  */
-const PLAY_LIVE = false;
+const PLAY_LIVE = true;
 
 /** The eight listing screenshots (TP_June26 art/play_listing/phone), with the USP captions. */
 const SHOTS = [
