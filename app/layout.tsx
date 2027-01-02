@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     template: "%s | Tom's Phone",
   },
   description:
-    "Big-button phone for someone you look after: tap a name to call, plus SOS. Tom's Phone turns an ordinary Android phone into one simple screen: a few large named buttons, an SOS button, and nothing to wander into. You set it up; they just use it.",
+    "Simple big-button phone for an elderly parent: tap a name to call, plus SOS. Tom's Phone turns an ordinary Android phone into one simple screen: a few large named buttons, an SOS button, and nothing to wander into. You set it up; they just use it.",
   openGraph: {
     type: "website",
     siteName: "Tom's Phone",
     url: "https://www.toms-phone.com",
     title: "Tom's Phone — nothing to learn, nothing to remember",
     description:
-      "Big-button phone for someone you look after: tap a name to call, plus SOS.",
+      "Simple big-button phone for an elderly parent: tap a name to call, plus SOS.",
     images: ["/screenshots/feature_graphic_1024x500.png"],
   },
 };
